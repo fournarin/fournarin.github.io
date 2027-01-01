@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n8n-honest-rag - Narinthon Yangngam</title>
+<meta name="description" content="A template that can say &quot;I don&#x27;t know&quot;.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav><a href="/">Narinthon</a> / <a href="/projects/">Projects</a> / n8n-honest-rag</nav>
+<h1>n8n-honest-rag</h1>
+<p>Most n8n templates for asking questions of documents answer even when the documents do not cover the question. This one has two checks outside the model. The closest passage must be close enough, and every quote and number in the answer must be in the passage it cites.</p>
+<h2>The sample documents are traps</h2>
+<p>They are a made-up company's HR policies, with 13 days of annual leave, a benefits guide that was replaced, and a rule that only a footnote mentions. A model that guesses gets them wrong.</p>
+<h2>What it cannot do</h2>
+<p>Arithmetic. If the answer needs 13 + 3, then 16 is in no passage, so it is held back.</p>
+<ul>
+<li><a href="https://github.com/fournarin/n8n-honest-rag">Source</a></li>
+</ul>
+</body>
+</html>

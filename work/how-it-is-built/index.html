@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Neo Chat is built - Narinthon Yangngam</title>
+<meta name="description" content="One small computer inside the factory, and two searches.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav><a href="/">Narinthon</a> / <a href="/work/">Work</a> / How Neo Chat is built</nav>
+<h1>How Neo Chat is built</h1>
+<p>Everything runs on one NVIDIA Jetson AGX Orin on the factory network. No document leaves it.</p>
+<p>Each question is searched twice: by meaning, with bge-m3, and by words, with PostgreSQL. The two lists are merged and a cross-encoder puts the best passages first.</p>
+<p>Before an answer is shown, a second model checks that the passage really says it. If it does not, the reader sees "not found".</p>
+</body>
+</html>

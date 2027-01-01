@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the lamp works - Narinthon Yangngam</title>
+<meta name="description" content="Five corrections a second.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav><a href="/">Narinthon</a> / <a href="/projects/">Projects</a> / <a href="/projects/smartdesklight/">SmartDeskLight</a> / How it works</nav>
+<h1>How the lamp works</h1>
+<p>The sensor sends its reading once a second. Five times a second the lamp takes the latest one, nudges the LED, and holds once the light is within 7% of the target. Three filters swing into the beam on small motors.</p>
+<table>
+<tr><th>Activity</th><th>Light on the desk</th><th>Colour</th></tr>
+<tr><td>Reading</td><td>500 lux</td><td>4000 K</td></tr>
+<tr><td>Coding</td><td>300 lux</td><td>4500 K</td></tr>
+<tr><td>Drawing</td><td>700 lux</td><td>5000 K</td></tr>
+</table>
+<p>The gateway runs six FreeRTOS tasks on an ESP32. Control and safety never wait for the network.</p>
+</body>
+</html>
