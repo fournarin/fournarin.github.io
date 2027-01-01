@@ -29,3 +29,15 @@ box.oninput = pick.onchange = show
 form.onsubmit = function (e) { e.preventDefault() }
 form.onreset = function () { setTimeout(show) }
 show()
+
+// gone.json lists the pages that no longer open. Their links open the saved copy.
+fetch('/gone.json').then(function (r) { return r.json() }).then(function (gone) {
+  rows.forEach(function (li) {
+    var all = li.querySelectorAll('a'), link = all[all.length - 1]
+    if (!li.dataset.copy || gone.indexOf(link.getAttribute('href')) < 0) return
+    all.forEach(function (a) { a.href = li.dataset.copy })
+    var small = document.createElement('small')
+    small.textContent = document.documentElement.lang === 'th' ? 'หน้าเดิมหายไปแล้ว ลิงก์นี้เปิดสำเนา' : 'The page is gone. This opens a saved copy.'
+    li.append(document.createElement('br'), small)
+  })
+}).catch(function () {})
