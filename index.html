@@ -4,88 +4,353 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Narinthon Yangngam</title>
-<meta name="description" content="Narinthon Yangngam, Computer Engineering student at Chulalongkorn University. Work, projects and contact.">
+<meta name="description" content="Narinthon Yangngam, Computer Engineering student at Chulalongkorn University. Work, projects, mentions and contact.">
 <style>
-body { margin: 8px auto; max-width: 860px; padding: 0 8px; background: #fff; color: #000; color-scheme: light; font: 15px/1.45 Verdana, Geneva, sans-serif; }
+body { margin: 32px auto 64px; max-width: 760px; padding: 0 16px; background: #fff; color: #000; color-scheme: light; font: 18px/1.45 "Times New Roman", Times, serif; }
+h1 { font-size: 32px; line-height: 1.1; margin: 0 0 14px; }
+p { margin: 0 0 12px; }
+hr { border: 0; border-top: 1px solid #000; margin: 20px 0; }
 a { color: #000; }
-header { background: #000; color: #fff; padding: 5px 8px; }
-header a { color: #fff; text-decoration: none; }
-header a:hover, li > a:hover { text-decoration: underline; }
-h1 { display: inline; font-size: 15px; margin: 0 10px 0 0; }
-nav { display: inline; }
-main { padding: 4px 8px; }
-h2 { font-size: 15px; margin: 26px 0 8px; }
-p { margin: 12px 0; max-width: 680px; }
-ol, ul { margin: 0; padding-left: 30px; }
-li { margin-bottom: 11px; }
-li > a { text-decoration: none; }
-small { font-size: 12px; }
-.sub { display: block; margin-top: 2px; }
-footer { border-top: 2px solid #000; margin-top: 26px; padding: 10px 8px; font-size: 12px; }
-@media (max-width: 480px) { nav { display: block; } }
+a:hover { background: #000; color: #fff; }
+small { font-size: 15px; }
+button { background: none; border: 0; padding: 0; color: #000; font: inherit; text-decoration: underline; cursor: pointer; }
+
+/* the tree */
+ul { list-style: none; margin: 0; padding: 0; }
+.tree ul { margin-left: 7px; }
+.tree li { position: relative; padding: 3px 0; overflow-wrap: anywhere; }
+.tree ul li { padding-left: 24px; }
+.tree ul li::before { content: ""; position: absolute; left: 0; top: 0; height: 16px; width: 16px; border-left: 1px solid #000; border-bottom: 1px solid #000; }
+.tree ul li:not(:last-child)::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 1px solid #000; }
+.tree > li { margin-bottom: 12px; }
+.tree > li > details > summary { font-weight: bold; }
+summary { list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "[+] "; font: 15px "Courier New", Courier, monospace; }
+details[open] > summary::before { content: "[-] "; }
+summary:hover { text-decoration: underline; }
+@media print { summary::before { content: ""; } }
 </style>
 </head>
 <body>
 
-<header>
 <h1>Narinthon Yangngam</h1>
-<nav><a href="https://github.com/fournarin">github</a> | <a href="https://www.linkedin.com/in/narinthon-y/">linkedin</a> | <a href="https://www.npmjs.com/~fournarin">npm</a> | <a href="#contact">contact</a></nav>
-</header>
-
-<main>
-<p>I'm a second-year Computer Engineering and Digital Technology student at Chulalongkorn University in Bangkok. I build software for factory engineers, shift leads and analysts, and I made claymation.</p>
+<p>I'm a second-year Computer Engineering and Digital Technology student at Chulalongkorn University in Bangkok. I build software for factory engineers, shift leads and analysts, and I made Claymation.</p>
 <p>I'm looking for a summer 2027 internship in Bangkok or Samut Prakan.</p>
+<hr>
+<p id="all" hidden><button type="button" data-open="1">Open all</button> | <button type="button" data-open="">Close all</button></p>
 
-<h2>Work</h2>
+<ul class="tree">
+<li><details open><summary>Work</summary>
 <ul>
-<li>Neo Chat, CPF Group
-<small class="sub">May to July 2026 | sole engineer | in production | private code</small>
-<p>Factory engineers ask about English manuals and scanned wiring drawings, in Thai or English. It answers with the page it used, or says "not found". It runs on one NVIDIA Jetson inside the factory. On 93 test questions, coverage went from 63% to 80%.</p></li>
+  <li><details><summary>Neo Chat, CPF Group <small>May to July 2026</small></summary>
+  <ul>
+    <li>Sole engineer. An assistant for factory engineers, now in production. The code is private.</li>
+    <li><details><summary>What it does</summary>
+    <ul>
+      <li>Engineers ask in Thai or English about English manuals and scanned wiring drawings.</li>
+      <li>It answers with the page it used, or says &quot;not found&quot;.</li>
+    </ul></details></li>
+    <li><details><summary>How it is built</summary>
+    <ul>
+      <li>Runs on one NVIDIA Jetson AGX Orin inside the factory. No document leaves the network.</li>
+      <li>Searches by meaning (bge-m3) and by words (PostgreSQL), then reranks.</li>
+      <li>A last check compares the answer with its source.</li>
+    </ul></details></li>
+    <li><details><summary>Results</summary>
+    <ul>
+      <li>Coverage went from 63% to 80% on 93 test questions.</li>
+      <li>Reranking went from 5.7 to 1.6 seconds.</li>
+      <li>Handed over with runbooks and Thai sign-off forms.</li>
+    </ul></details></li>
+  </ul></details></li>
+</ul></details></li>
+<li><details open><summary>Projects</summary>
+<ul>
+  <li><details><summary>Claymation <small>December 2026</small></summary>
+  <ul>
+    <li>Draw something and it comes alive in clay. A stop-motion kit for three.js, with a skill for coding agents.</li>
+    <li><details><summary>Try it</summary>
+    <ul>
+      <li><a href="https://fournarin.github.io/claymation/">Draw a creature</a></li>
+      <li><a href="https://fournarin.github.io/claymation/showcase/">Films</a></li>
+      <li><a href="https://fournarin.github.io/claymation/made/">Made by other people</a></li>
+      <li><a href="https://fournarin.github.io/claymation/playground/">Playground</a></li>
+      <li><a href="https://fournarin.github.io/claymation/games/pad-hop/">Pad Hop, a game</a></li>
+    </ul></details></li>
+    <li><details><summary>Get it</summary>
+    <ul>
+      <li><a href="https://github.com/fournarin/claymation">Source</a></li>
+      <li><a href="https://www.npmjs.com/package/claymation">npm</a></li>
+      <li><a href="https://github.com/fournarin/claymation/blob/main/evals/README.md">Test runs, misses included</a></li>
+      <li><a href="https://github.com/fournarin/claymation/blob/main/docs/classroom.md">A lesson for the classroom</a></li>
+    </ul></details></li>
+    <li><details><summary>Numbers <small>1 January 2027</small></summary>
+    <ul>
+      <li>2,200+ stars on GitHub</li>
+      <li><a href="https://github.com/fournarin/claymation#come-and-help">Built by 50+ people</a></li>
+      <li>160+ forks</li>
+    </ul></details></li>
+    <li><details><summary>Releases</summary>
+    <ul>
+      <li><a href="https://github.com/fournarin/claymation/releases/tag/v1.9.0">1.9.0</a> <small>1 January 2027</small></li>
+      <li><a href="https://github.com/fournarin/claymation/releases/tag/v1.8.1">1.8.1</a> <small>31 December 2026</small></li>
+      <li><a href="https://github.com/fournarin/claymation/releases/tag/v1.8.0">1.8.0</a> <small>31 December 2026</small></li>
+      <li><a href="https://github.com/fournarin/claymation/releases/tag/v1.7.0">1.7.0</a> <small>29 December 2026</small></li>
+      <li><a href="https://github.com/fournarin/claymation/releases/tag/v1.6.0">1.6.0</a> <small>29 December 2026</small></li>
+      <li><a href="https://github.com/fournarin/claymation/releases/tag/v1.5.0">1.5.0</a> <small>28 December 2026</small></li>
+      <li><a href="https://github.com/fournarin/claymation/releases/tag/v1.4.0">1.4.0</a> <small>28 December 2026</small></li>
+      <li><a href="https://github.com/fournarin/claymation/releases/tag/v1.3.0">1.3.0</a> <small>24 December 2026</small></li>
+      <li><a href="https://github.com/fournarin/claymation/releases/tag/v1.0.0">1.0.0</a> <small>13 December 2026</small></li>
+    </ul></details></li>
+    <li><details><summary>Made with it, by others</summary>
+    <ul>
+      <li><a href="https://x.com/raulonastool/status/2137916178286752202">Clay Loot</a> <small>raulonastool</small></li>
+      <li><a href="https://jjavedapr216.github.io/kite-fighting/">Kite Fighting</a> <small>Javed</small></li>
+      <li><a href="https://x.com/dextune/status/2132249216969748982">A day in clay Krabi</a> <small>DEXTUNE</small></li>
+      <li><a href="https://mattcruikshank.github.io/pelican-bicycle/">A pelican riding a bicycle</a> <small>Matt Cruikshank</small></li>
+      <li><a href="https://slop-drift.vercel.app">Doughnut Meadows</a> <small>Harshit Bisht</small></li>
+      <li><a href="https://github.com/kinchahoy/speaker-for-the-creds">A castle behind the moon</a> <small>Varun Rao</small></li>
+      <li><a href="https://github.com/ammelto/clayhack">ClayHack</a> <small>Alex Melton</small></li>
+      <li><a href="https://jhic.github.io/">Just out for a jog</a> <small>jhic</small></li>
+    </ul></details></li>
+  </ul></details></li>
+  <li><details open><summary>For operations teams</summary>
+  <ul>
+    <li><details><summary>Sortdesk <small>December 2026</small></summary>
+    <ul>
+      <li>For the shift lead of a parcel sort center. It names the trucks that will leave parcels behind, says why, and plans who to move.</li>
+      <li><details><summary>Results, on a simulated center</summary>
+      <ul>
+        <li>89.0% of parcels on time with its plan, 86.3% without.</li>
+        <li>Named the right cause 162 of 202 times.</li>
+        <li>37 of 39 questions answered right in all three trials.</li>
+        <li>All 10 prompt injections refused.</li>
+      </ul></details></li>
+      <li><details><summary>Built with</summary>
+      <ul>
+        <li>Python, PostgreSQL, dbt, OR-Tools, LangGraph, FastAPI, Next.js, three.js</li>
+      </ul></details></li>
+      <li><a href="https://sortdesk.onrender.com">Live demo</a></li>
+      <li><a href="https://github.com/fournarin/sortdesk">Source</a></li>
+      <li><a href="https://github.com/fournarin/sortdesk/blob/main/docs/results.md">Full results</a></li>
+    </ul></details></li>
+    <li><details><summary>Predictive maintenance <small>since August 2026</small></summary>
+    <ul>
+      <li>Forecasts when a machine will cross its alarm line, writes the work order from approved steps, and picks a technician. Individual study.</li>
+      <li><details><summary>Results, on simulated data</summary>
+      <ul>
+        <li>Within an hour of the alarm, the forecast is off by 5.4 minutes on average. The baseline is off by 13.5.</li>
+        <li>Over 7,800 simulated shifts the planner helped when the team was short-handed. At full staffing it was not worth it.</li>
+      </ul></details></li>
+      <li><details><summary>Built with</summary>
+      <ul>
+        <li>Python, FastAPI, PostgreSQL, Qdrant, OR-Tools, Next.js</li>
+      </ul></details></li>
+      <li><a href="https://github.com/fournarin/predictive-maintenance-dispatch">Source</a></li>
+    </ul></details></li>
+  </ul></details></li>
+  <li><details open><summary>Answers from documents</summary>
+  <ul>
+    <li><details><summary>Tamra <small>since August 2026</small></summary>
+    <ul>
+      <li>Questions about Thai university regulations, answered with the clause. If nothing fits, it does not answer.</li>
+      <li>Refused 92.5% of the 40 questions it should refuse. The regulations are synthetic.</li>
+      <li>Built with Python, FastAPI, PostgreSQL, pgvector and a small local model.</li>
+      <li><a href="https://github.com/fournarin/tamra">Source</a></li>
+    </ul></details></li>
+    <li><details><summary>n8n-honest-rag <small>December 2026</small></summary>
+    <ul>
+      <li>An n8n template that says &quot;I don&#x27;t know&quot; when the documents do not cover the question.</li>
+      <li><a href="https://github.com/fournarin/n8n-honest-rag">Source</a></li>
+    </ul></details></li>
+  </ul></details></li>
+  <li><details open><summary>Maps and data</summary>
+  <ul>
+    <li><details><summary>Bangkok, 99 cameras <small>2026</small></summary>
+    <ul>
+      <li>One week of traffic on a 3D map, counted from 60,000 camera pictures.</li>
+      <li><details><summary>What the week showed</summary>
+      <ul>
+        <li>67 of 99 places are busy at 17:40, against 51 at 07:40.</li>
+        <li>66 of 7,023 hours stood clearly apart from the same hour on other days.</li>
+      </ul></details></li>
+      <li><details><summary>How far to trust it</summary>
+      <ul>
+        <li>On 98 test pictures the count is off by 2.5 vehicles on average.</li>
+        <li>It misses about half of all motorcycles.</li>
+      </ul></details></li>
+      <li><a href="https://bangkok-99-cameras.pages.dev/?lang=en">Live map</a></li>
+      <li><a href="https://github.com/fournarin/bkk-cctv-dsde">Source</a></li>
+      <li><a href="https://github.com/E3-Embed/bkk-cctv-dsde">The six-person course project it grew from, which I led</a></li>
+    </ul></details></li>
+  </ul></details></li>
+  <li><details open><summary>For learning and for developers</summary>
+  <ul>
+    <li><details><summary>LLM Knobs <small>December 2026</small></summary>
+    <ul>
+      <li>18 lessons on how language models work, with code you can run. In English, Thai and Chinese.</li>
+      <li><details><summary>Lessons</summary>
+      <ul>
+        <li><details><summary>How a model writes one word</summary>
+        <ul>
+          <li><a href="https://fournarin.github.io/llm-knobs/lessons/11-tokens/index.html">1.1 Tokens</a></li>
+          <li><a href="https://fournarin.github.io/llm-knobs/lessons/12-attention/index.html">1.2 Attention</a></li>
+          <li><a href="https://fournarin.github.io/llm-knobs/lessons/06-rope/index.html">1.3 Word positions (RoPE)</a></li>
+          <li><a href="https://fournarin.github.io/llm-knobs/lessons/01-sampling/index.html">1.4 Sampling the next word</a></li>
+        </ul></details></li>
+        <li><details><summary>Memory and speed</summary>
+        <ul>
+          <li><a href="https://fournarin.github.io/llm-knobs/lessons/02-kv-cache/index.html">2.1 KV cache</a></li>
+          <li><a href="https://fournarin.github.io/llm-knobs/lessons/04-quantization/index.html">2.2 Quantization</a></li>
+          <li><a href="https://fournarin.github.io/llm-knobs/lessons/05-mixture-of-experts/index.html">2.3 Mixture of experts</a></li>
+          <li><a href="https://fournarin.github.io/llm-knobs/lessons/03-speculative-decoding/index.html">2.4 Speculative decoding</a></li>
+          <li><a href="https://fournarin.github.io/llm-knobs/lessons/13-serving/index.html">2.5 Serving</a></li>
+          <li><a href="https://fournarin.github.io/llm-knobs/lessons/18-sizing/index.html">2.6 Will it fit on my GPU?</a></li>
+        </ul></details></li>
+        <li><details><summary>Building with a model</summary>
+        <ul>
+          <li><a href="https://fournarin.github.io/llm-knobs/lessons/07-prompt-caching/index.html">3.1 Prompt caching</a></li>
+          <li><a href="https://fournarin.github.io/llm-knobs/lessons/16-structured-output/index.html">3.2 Structured output</a></li>
+          <li><a href="https://fournarin.github.io/llm-knobs/lessons/14-vector-search/index.html">3.3 Vector search</a></li>
+          <li><a href="https://fournarin.github.io/llm-knobs/lessons/08-retrieval/index.html">3.4 Retrieval for RAG</a></li>
+          <li><a href="https://fournarin.github.io/llm-knobs/lessons/09-agents/index.html">3.5 Agents</a></li>
+        </ul></details></li>
+        <li><details><summary>Improving and measuring</summary>
+        <ul>
+          <li><a href="https://fournarin.github.io/llm-knobs/lessons/15-lora/index.html">4.1 LoRA</a></li>
+          <li><a href="https://fournarin.github.io/llm-knobs/lessons/17-thinking/index.html">4.2 Thinking longer</a></li>
+          <li><a href="https://fournarin.github.io/llm-knobs/lessons/10-evals/index.html">4.3 Evals</a></li>
+        </ul></details></li>
+      </ul></details></li>
+      <li><a href="https://fournarin.github.io/llm-knobs/">Open it</a></li>
+      <li><a href="https://github.com/fournarin/llm-knobs">Source</a></li>
+    </ul></details></li>
+    <li><details><summary>ctx-burn <small>December 2026</small></summary>
+    <ul>
+      <li>Counts the tokens a coding agent loads before your first prompt.</li>
+      <li>Run it with: npx ctx-burn</li>
+      <li><a href="https://github.com/fournarin/ctx-burn">Source</a></li>
+      <li><a href="https://www.npmjs.com/package/ctx-burn">npm</a></li>
+      <li><a href="https://dev.to/fournarin/how-much-context-do-claudemd-and-mcp-servers-burn-before-turn-0-i-built-a-local-cli-to-measure-it-5b7c">Why I built it</a> <small>dev.to</small></li>
+    </ul></details></li>
+  </ul></details></li>
+  <li><details open><summary>Hardware</summary>
+  <ul>
+    <li><details><summary>SmartDeskLight <small>2026</small></summary>
+    <ul>
+      <li>A desk lamp that measures the light on your desk, then corrects it. Team of five. I wrote the gateway firmware (ESP32, FreeRTOS) and its secure link to our server.</li>
+      <li><a href="https://github.com/E3-Embed/SmartDeskLight">Source</a></li>
+      <li><a href="https://youtu.be/hDxflkx5MWg">Presentation</a></li>
+    </ul></details></li>
+  </ul></details></li>
+</ul></details></li>
+<li><details open><summary>Claymation, mentioned elsewhere</summary>
+<ul>
+  <li><details open><summary>Rankings</summary>
+  <ul>
+    <li><a href="https://madethefront.com/hn/story/51090336">Hacker News: #1 for nearly five hours</a> <small>28 December 2026, recorded by Made the Front</small></li>
+    <li><a href="https://trendshift.io/repositories/435966">Trendshift: #1 JavaScript repository of the day</a> <small>29 December 2026</small></li>
+    <li><a href="https://trendoday.com/github/repo/fournarin/claymation">Trendoday Rising: #1</a> <small>28 and 29 December 2026</small></li>
+    <li><a href="https://upstar.dev/r/fournarin/claymation">Upstar: #1 of the day in agent skills</a> <small>28 December 2026</small></li>
+    <li><a href="https://skillleaderboard.com/weekly/growth">Skill Leaderboard: #1 in weekly growth</a> <small>as of 1 January 2027</small></li>
+    <li><a href="https://findpicked.com/skill/trending">FindPicked: #1 trending skill of the week</a> <small>as of 1 January 2027</small></li>
+  </ul></details></li>
+  <li><details><summary>Articles</summary>
+  <ul>
+    <li><details><summary>English</summary>
+    <ul>
+      <li><a href="https://tympanus.net/codrops/discover/claymation/">Codrops</a> <small>28 December 2026</small></li>
+      <li><a href="https://blog.adafruit.com/2026/12/29/claymation-a-clay-kit-for-three-js-and-your-coding-agent">Adafruit</a> <small>29 December 2026</small></li>
+      <li><a href="https://stringers.io/en/github/gh_fournarin__claymation.html">Stringers</a> <small>how it grew</small></li>
+      <li><a href="https://aifrontierpost.com/articles/claymation-threejs-stop-motion-coding-agent-hands-on-tutorial">AI Frontier Post</a> <small>a tutorial, 29 December 2026</small></li>
+      <li><a href="https://ai-game.dev/blog/claymation-threejs-stop-motion-game-art">ai-game.dev</a> <small>tested in Godot and Unreal, 29 December 2026</small></li>
+      <li><a href="https://explainx.ai/blog/claymation-three-js-clay-stop-motion-agent-skill-hacker-news-github-trending-december-2026">explainx.ai</a> <small>30 December 2026</small></li>
+      <li><a href="https://themenonlab.blog/blog/claymation-threejs-clay-animation-ai-agent-skill">The Menon Lab</a> <small>30 December 2026</small></li>
+      <li><a href="https://www.opensourceprojects.dev/post/claymation">Open-source Projects</a> <small>29 December 2026</small></li>
+      <li><a href="https://globalfeed.ai/en/draw-a-shape-and-it-walks-off-in-clay-how-claymation-teaches-your-coding-agent-stop-motion">GlobalFeed</a> <small>29 December 2026</small></li>
+      <li><a href="https://www.xerj.org/science/claymation-threejs-clay-kit-coding-agent-skill">XERJ</a> <small>28 December 2026</small></li>
+      <li><a href="https://www.500xengineer.com/blog/claymation-clay-films">500x Engineer</a> <small>1 January 2027</small></li>
+      <li><a href="https://forwhatai.com/use-case/a-free-agent-skill-turns-one-sentence-into-a-stop-motion-clay-film-loop-or-game">For What AI</a> <small>14 December 2026</small></li>
+    </ul></details></li>
+    <li><details><summary>Japanese</summary>
+    <ul>
+      <li><a href="https://qiita.com/xeje/items/963b4ec115a964cb3e6f">Qiita, xeje</a> <small>29 December 2026</small></li>
+      <li><a href="https://note.com/densukeo/n/n9fc2379d24dd">note, ぐは</a> <small>29 December 2026</small></li>
+      <li><a href="https://note.com/humble_stork9462/n/n0665fcafa959">note, トイズ</a> <small>31 December 2026</small></li>
+      <li><a href="https://kizanoto.pcsonota.com/articles/claymation-threejs-agent-skill">KIZANOTO</a> <small>29 December 2026</small></li>
+      <li><a href="https://chibasyuta.org/claymation-threejs-agent-skill">chibasyuta.org</a> <small>29 December 2026</small></li>
+    </ul></details></li>
+    <li><details><summary>Chinese</summary>
+    <ul>
+      <li><a href="https://wakaja.top/posts/claymation-editable-threejs-animation">WAKAJA</a> <small>29 December 2026</small></li>
+      <li><a href="https://www.ic.work/article/fournarin-releases-claymation-v1-4-0-with-doodle-to-clay">ic.work</a> <small>29 December 2026</small></li>
+      <li><a href="https://zhidaily.com/en/issues/2026-12-29/3fc564507c07">Zhidaily</a> <small>in English, 29 December 2026</small></li>
+    </ul></details></li>
+    <li><details><summary>Korean</summary>
+    <ul>
+      <li><a href="https://blueowl.co.kr/editorial/claymation-claude-code-stop-motion-skill">BLUEOWL</a> <small>13 December 2026</small></li>
+    </ul></details></li>
+  </ul></details></li>
+  <li><details><summary>Shared and discussed</summary>
+  <ul>
+    <li><a href="https://x.com/threejs/status/2137535652090810645">Three.js on X</a> <small>28 December 2026</small></li>
+    <li><a href="https://news.ycombinator.com/item?id=51090336">Hacker News discussion</a> <small>28 December 2026</small></li>
+    <li><a href="https://news.hada.io/topic?id=39885">GeekNews</a> <small>Korean</small></li>
+    <li><a href="https://daily.dev/posts/claymation-with-three-js-a9fjizmzv">daily.dev</a> <small>28 December 2026</small></li>
+    <li><a href="https://x.com/ziyouzhixu/status/2137952213561725051">知序 on X</a> <small>Chinese, 29 December 2026</small></li>
+    <li><a href="https://x.com/servasyy_ai/status/2139020171692200085">huangserva on X</a> <small>Chinese, 1 January 2027</small></li>
+  </ul></details></li>
+  <li><details><summary>Newsletters and digests</summary>
+  <ul>
+    <li><a href="https://tldr.tech/story/1eec6a48-2775-42d8-9fda-5b8bcdaacb25">TLDR</a></li>
+    <li><a href="https://welley.social/g/hndigest/@best10/posts/pt_01mb0661zceqxav56tdnk9z7c7">HN Best 10</a> <small>29 December 2026</small></li>
+    <li><a href="https://bestgithubrepositories.com/fournarin/claymation">Best GitHub Repositories</a> <small>picked 29 December 2026</small></li>
+  </ul></details></li>
+  <li><details><summary>Lists and directories</summary>
+  <ul>
+    <li><a href="https://github.com/zhuyansen/awesome-claude-video-skills">awesome-claude-video-skills</a></li>
+    <li><a href="https://github.com/zhuyansen/awesome-3d-skills">awesome-3d-skills</a></li>
+    <li><a href="https://github.com/komako-workshop/awesome-tested-design-skills">awesome-tested-design-skills</a></li>
+    <li><a href="https://github.com/JackyST0/awesome-agent-skills">awesome-agent-skills</a></li>
+    <li><a href="https://github.com/dofy/awesome-fun-skills">awesome-fun-skills</a></li>
+    <li><a href="https://getkeyframes.com/blogs/guides/claude-animation-skills">Best Claude animation skills, Keyframes</a></li>
+    <li><a href="https://hotskills.dev/skill/fournarin-claymation">hotskills.dev</a></li>
+    <li><a href="https://heyclau.de/entry/skills/claymation">HeyClaude</a></li>
+  </ul></details></li>
+  <li><details><summary>Video</summary>
+  <ul>
+    <li><a href="https://youtube.com/shorts/23PqqJKiXsU">500x Engineer</a> <small>YouTube Short</small></li>
+  </ul></details></li>
+</ul></details></li>
+<li><details open><summary>Writing</summary>
+<ul>
+  <li><a href="https://dev.to/fournarin/how-much-context-do-claudemd-and-mcp-servers-burn-before-turn-0-i-built-a-local-cli-to-measure-it-5b7c">How much context do CLAUDE.md and MCP servers burn before turn 0?</a> <small>dev.to, 9 December 2026</small></li>
+  <li><a href="https://discourse.threejs.org/t/claymation-kit-stop-motion-plasticine-scenes-in-three-js-built-from-sdf-shapes-open-source/98891">Stop-motion plasticine scenes in three.js</a> <small>three.js forum, 11 December 2026</small></li>
+</ul></details></li>
+<li><details open><summary>Awards</summary>
+<ul>
+  <li>Top 25, AI Thailand Hackathon 2024 (NECTEC)</li>
+  <li>Thailand representative, Thailand-Japan ICT Fair 2024</li>
+  <li>POSN Computer Olympiad, Camp 2</li>
+</ul></details></li>
+<li><details open><summary>Contact</summary>
+<ul>
+  <li><a href="mailto:narinthon.fw@gmail.com">narinthon.fw@gmail.com</a></li>
+  <li><a href="https://github.com/fournarin">GitHub</a></li>
+  <li><a href="https://www.linkedin.com/in/narinthon-y/">LinkedIn</a></li>
+  <li><a href="https://www.npmjs.com/~fournarin">npm</a></li>
+  <li><a href="https://x.com/fournarin">X</a></li>
+  <li><a href="https://dev.to/fournarin">dev.to</a></li>
+</ul></details></li>
 </ul>
 
-<h2>Projects</h2>
-<ol>
-<li><a href="https://fournarin.github.io/claymation/">Claymation: draw something and it comes alive in clay</a> <small>(fournarin.github.io)</small>
-<small class="sub">2,200+ stars | three.js | <a href="https://github.com/fournarin/claymation">source</a> | <a href="https://news.ycombinator.com/item?id=51090336">Hacker News discussion</a></small></li>
-<li><a href="https://sortdesk.onrender.com">Sortdesk: which trucks will leave parcels behind, and who to move</a> <small>(sortdesk.onrender.com)</small>
-<small class="sub">simulated sort center | Python | <a href="https://github.com/fournarin/sortdesk">source</a></small></li>
-<li><a href="https://bangkok-99-cameras.pages.dev/?lang=en">Bangkok, 99 cameras: a week of traffic on a 3D map</a> <small>(bangkok-99-cameras.pages.dev)</small>
-<small class="sub">60,000 camera pictures | grew out of a <a href="https://github.com/E3-Embed/bkk-cctv-dsde">six-person course project</a> I led | <a href="https://github.com/fournarin/bkk-cctv-dsde">source</a></small></li>
-<li><a href="https://fournarin.github.io/llm-knobs/">LLM Knobs: how language models work, with code you can run</a> <small>(fournarin.github.io)</small>
-<small class="sub">English, Thai, Chinese | <a href="https://github.com/fournarin/llm-knobs">source</a></small></li>
-<li><a href="https://github.com/fournarin/predictive-maintenance-dispatch">Predictive maintenance: forecast the alarm, then send a technician</a> <small>(github.com/fournarin)</small>
-<small class="sub">individual study | Python | tested on 7,800 simulated shifts</small></li>
-<li><a href="https://github.com/fournarin/tamra">Tamra: questions about Thai university regulations, answered with the clause</a> <small>(github.com/fournarin)</small>
-<small class="sub">Python | small synthetic set of regulations</small></li>
-<li><a href="https://github.com/fournarin/ctx-burn">ctx-burn: count the tokens a coding agent loads before your first prompt</a> <small>(github.com/fournarin)</small>
-<small class="sub">TypeScript | npx ctx-burn</small></li>
-<li><a href="https://github.com/E3-Embed/SmartDeskLight">SmartDeskLight: an ESP32 lamp that holds its own brightness</a> <small>(github.com/E3-Embed)</small>
-<small class="sub">team project | I wrote the gateway firmware</small></li>
-</ol>
-
-<h2>Claymation in the news</h2>
-<ul>
-<li><a href="https://madethefront.com/hn/story/51090336">#1 on Hacker News for nearly five hours</a> <small>(madethefront.com)</small>
-<small class="sub">28 December 2026</small></li>
-<li><a href="https://trendshift.io/repositories/435966">#1 JavaScript repository of the day on Trendshift</a> <small>(trendshift.io)</small>
-<small class="sub">29 December 2026</small></li>
-<li><a href="https://tympanus.net/codrops/discover/claymation/">Claymation on Codrops Discover</a> <small>(tympanus.net)</small>
-<small class="sub">28 December 2026</small></li>
-<li><a href="https://blog.adafruit.com/2026/12/29/claymation-a-clay-kit-for-three-js-and-your-coding-agent">Claymation on the Adafruit blog</a> <small>(blog.adafruit.com)</small>
-<small class="sub">29 December 2026</small></li>
-</ul>
-
-<h2>Awards</h2>
-<ul>
-<li>Top 25, AI Thailand Hackathon 2024 (NECTEC)</li>
-<li>Thailand representative, Thailand-Japan ICT Fair 2024</li>
-</ul>
-
-<h2 id="contact">Contact</h2>
-<p><a href="mailto:narinthon.fw@gmail.com">narinthon.fw@gmail.com</a></p>
-</main>
-
-<footer>Bangkok, Thailand</footer>
-
+<script>
+document.getElementById('all').hidden = false;
+document.getElementById('all').addEventListener('click', function (event) {
+  if (event.target.tagName !== 'BUTTON') return;
+  document.querySelectorAll('.tree details').forEach(function (d) { d.open = !!event.target.dataset.open; });
+});
+</script>
 </body>
 </html>
