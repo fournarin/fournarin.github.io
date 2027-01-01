@@ -16,9 +16,16 @@
 <p>May to July 2026. I was the only engineer.</p>
 <p>Factory engineers have English manuals and scanned wiring drawings, and questions in Thai or English. Neo Chat answers with the page it used. When the documents do not have the answer, it says "not found".</p>
 <p>It is in production now. The code belongs to CPF, so there is no link to it here.</p>
-<dl>
-<dt><a href="/work/how-it-is-built/">How Neo Chat is built</a></dt><dd>One small computer inside the factory, and two searches.</dd>
-<dt><a href="/work/results/">What changed</a></dt><dd>More questions answered, in less time.</dd>
-</dl>
+<h2>What changed</h2>
+<table>
+<tr><th></th><th>Before</th><th>After</th></tr>
+<tr><td>Questions covered, of 93 in the test set</td><td>63%</td><td>80%</td></tr>
+<tr><td>Time to rerank</td><td>5.7 s</td><td>1.6 s</td></tr>
+</table>
+<p>It was signed off and handed over in July 2026, with runbooks and sign-off forms in Thai.</p>
+<h2>How Neo Chat is built</h2>
+<p>Everything runs on one NVIDIA Jetson AGX Orin on the factory network. No document leaves it.</p>
+<p>Each question is searched twice: by meaning, with bge-m3, and by words, with PostgreSQL. The two lists are merged and a cross-encoder puts the best passages first.</p>
+<p>Before an answer is shown, a second model checks that the passage really says it. If it does not, the reader sees "not found".</p>
 </body>
 </html>

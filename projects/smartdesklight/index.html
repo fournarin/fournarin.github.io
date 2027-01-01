@@ -11,18 +11,27 @@
 </head>
 <body>
 <a class="lang" lang="th" hreflang="th" href="/th/projects/smartdesklight/">ไทย</a>
-<nav><a href="/">Narinthon</a> / <a href="/projects/">Projects</a> / SmartDeskLight</nav>
+<nav><a href="/">Narinthon</a> / SmartDeskLight</nav>
 <h1>SmartDeskLight</h1>
 <p>Most smart lamps set a brightness and trust it. This one has a small sensor on the desk, and keeps adjusting until the reading is right.</p>
 <p>We built it as a team of five for the Embedded Systems course and presented it on 8 December 2026. I wrote the firmware of the lamp's gateway and its secure link to our server.</p>
+<p><a href="https://youtu.be/hDxflkx5MWg">Four-minute presentation</a> | <a href="https://github.com/E3-Embed/SmartDeskLight">Source</a></p>
+<h2>How it works</h2>
+<p>The sensor sends its reading once a second. Five times a second the lamp takes the latest one, nudges the LED, and holds once the light is within 7% of the target. Three filters swing into the beam on small motors.</p>
+<table>
+<tr><th>Activity</th><th>Light on the desk</th><th>Colour</th></tr>
+<tr><td>Reading</td><td>500 lux</td><td>4000 K</td></tr>
+<tr><td>Coding</td><td>300 lux</td><td>4500 K</td></tr>
+<tr><td>Drawing</td><td>700 lux</td><td>5000 K</td></tr>
+</table>
+<p>The gateway runs six FreeRTOS tasks on an ESP32. Control and safety never wait for the network.</p>
+<h2>When something goes wrong</h2>
 <ul>
-<li><a href="https://youtu.be/hDxflkx5MWg">Four-minute presentation</a></li>
-<li><a href="https://github.com/E3-Embed/SmartDeskLight">Source</a></li>
+<li>The stop button moves the filters out and sets the LED to half. It overrides everything until it is pressed again.</li>
+<li>With no reading for 10 seconds, the lamp goes to the same safe light.</li>
+<li>With nobody at the desk for 5 minutes, it turns off.</li>
+<li>If the server is down, the gateway keeps about five minutes of readings and sends them later, in order.</li>
 </ul>
-<h2>More</h2>
-<dl>
-<dt><a href="/projects/smartdesklight/how-it-works/">How the lamp works</a></dt><dd>Five corrections a second.</dd>
-<dt><a href="/projects/smartdesklight/when-something-goes-wrong/">When something goes wrong</a></dt><dd>A safe light, and a message.</dd>
-</dl>
+<p>The test of the radio link also caught a weak USB cable. With it, only about 33 of 87 packets arrived. On a proper supply, all of them did.</p>
 </body>
 </html>

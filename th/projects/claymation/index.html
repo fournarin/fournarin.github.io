@@ -11,27 +11,55 @@
 </head>
 <body>
 <a class="lang" lang="en" hreflang="en" href="/projects/claymation/">English</a>
-<nav><a href="/th/">นรินธร</a> / <a href="/th/projects/">โปรเจกต์</a> / Claymation</nav>
+<nav><a href="/th/">นรินธร</a> / Claymation</nav>
 <h1>Claymation</h1>
 <p>ชุดเครื่องมือทำภาพเคลื่อนไหวแบบปั้นดินน้ำมันทีละเฟรม สร้างบน three.js วาดตัวอะไรสักตัวในเบราว์เซอร์ แล้วมันจะลุกขึ้นมาเป็นดินน้ำมัน หรือบอกฉากที่อยากได้กับ coding agent แล้วให้มันทำหนังให้</p>
 <p>ขึ้นอันดับหนึ่งบน Hacker News เมื่อ 28 ธันวาคม 2026 มีดาวมากกว่า 2,200 ดวง และมีคนช่วยกันทำมากกว่า 50 คน</p>
+<p><a href="https://fournarin.github.io/claymation/">วาดเล่น</a> | <a href="https://fournarin.github.io/claymation/showcase/">ดูหนังดินน้ำมัน</a> | <a href="https://fournarin.github.io/claymation/games/pad-hop/">เล่นเกม Pad Hop</a> | <a href="https://fournarin.github.io/claymation/playground/">เปิดสนามทดลอง</a> | <a href="https://github.com/fournarin/claymation">ซอร์สโค้ด</a> | <a href="https://www.npmjs.com/package/claymation">npm</a></p>
+<h2>ทำงานอย่างไร</h2>
+<p>ไม่มีโมเดล 3D ที่โหลดมา และไม่ใช้ AI สร้างวิดีโอ แต่ละฉากคือไฟล์ JavaScript หนึ่งไฟล์ แก้ตรงไหนก็เปลี่ยนแค่ตรงนั้น ที่เหลืออยู่เหมือนเดิม</p>
+<h3>ทำให้ดูเป็นดินน้ำมัน</h3>
+<p>เริ่มจากรูปทรงเรียบๆ แล้วกดให้เป็นก้อนนูน มีรอยนิ้วโป้งบุ๋ม และมีรอยต่อที่หลอมเข้าหากัน</p>
+<p>ผิวมันเล็กน้อยเหมือนขี้ผึ้งและมีรอยนิ้วมือ แสงโคมสีอุ่นกับฉากหลังกระดาษทำให้ดูเหมือนถ่ายบนโต๊ะ และเลนส์มาโครทำให้ดูสูงแค่ฝ่ามือ</p>
+<h3>ขยับแบบดินน้ำมัน</h3>
+<p>ท่าเปลี่ยนวินาทีละสิบสองครั้ง โดยไม่มีภาพคั่นระหว่างท่า</p>
+<p>ทุกครั้งที่เปลี่ยนท่า ผิวจะขยับนิดหน่อยเหมือนเพิ่งมีคนจับ ถ้าเป็นภาพวน ท่าแรกกับท่าสุดท้ายจะเหมือนกัน ภาพจึงไม่กระตุก</p>
+<h3>ภาพวาดบนกระดาษ</h3>
+<p>ถ่ายรูปภาพวาดบนกระดาษ แล้วมันจะลุกขึ้นมาโดยยังเป็นสีและเส้นเดิม JavaScript ไม่กี่ร้อยบรรทัดเป็นตัวหาว่าตรงไหนคือกระดาษ หมึก และตา ไม่มี AI มาดูภาพ และรูปไม่ออกจากเบราว์เซอร์</p>
+<p>จากภาพวาด 100 ภาพล่าสุดที่ลอง ซึ่งโปรแกรมไม่เคยเห็นมาก่อน ออกมาดีประมาณ 80 ภาพ ที่ยังพลาดคือสีเทียนที่จางมาก การระบายด้วยสีเทา และกระดาษที่มีของเล็กๆ หลายอย่าง</p>
 <ul>
-<li><a href="https://fournarin.github.io/claymation/">วาดเล่น</a></li>
-<li><a href="https://fournarin.github.io/claymation/showcase/">ดูหนังดินน้ำมัน</a></li>
-<li><a href="https://fournarin.github.io/claymation/games/pad-hop/">เล่นเกม Pad Hop</a></li>
-<li><a href="https://fournarin.github.io/claymation/playground/">เปิดสนามทดลอง</a></li>
-<li><a href="https://github.com/fournarin/claymation">ซอร์สโค้ด</a></li>
-<li><a href="https://www.npmjs.com/package/claymation">npm</a></li>
+<li><a href="https://github.com/fournarin/claymation/blob/main/site/draw/cutout.js">โค้ดส่วนที่อ่านรูปถ่าย</a></li>
 </ul>
-<h2>อ่านต่อ</h2>
-<dl>
-<dt><a href="/th/projects/claymation/how-it-works/">Claymation ทำงานอย่างไร</a></dt><dd>ทุกรูปทรงสร้างจากโค้ด</dd>
-<dt><a href="/th/projects/claymation/test-runs/">การทดสอบ</a></dt><dd>สิบคำสั่ง ให้คะแนนครบ รวมอันที่พลาด</dd>
-<dt><a href="/th/projects/claymation/made-by-others/">ผลงานที่คนอื่นทำ</a></dt><dd>หนัง เกม และนกกระทุงขี่จักรยาน</dd>
-<dt><a href="/th/projects/claymation/releases/">เวอร์ชันที่ออกมา</a></dt><dd>จาก 1.0 ถึง 1.9 ในสามสัปดาห์</dd>
-</dl>
-<dl>
-<dt><a href="/th/press/">สื่อที่พูดถึง</a></dt><dd>อันดับ บทความ และรายชื่อแนะนำ</dd>
-</dl>
+<h3>ใช้กับ coding agent</h3>
+<p>ในชุดมี skill ที่สอนให้ agent ใช้เครื่องมือนี้เป็น มันจะปั้นฉาก จัดแสง ทำให้ขยับ ดูภาพนิ่งของงานตัวเอง แก้ตรงที่ยังไม่ดี แล้วเรนเดอร์ออกมาเป็นวิดีโอ</p>
+<pre>npx skills add fournarin/claymation</pre>
+<p>แล้วสั่งได้เลย เช่น "แมวดินน้ำมันนอนหลับอยู่ริมหน้าต่าง ฝนไหลลงกระจก ทำเป็นภาพวน 6 วินาที"</p>
+<h2>การทดสอบ</h2>
+<p>ลองสั่งงานสิบแบบเหมือนเป็นคนเพิ่งใช้ครั้งแรก แล้วให้คะแนนสิ่งที่ออกมา</p>
+<p>หลังรอบแรกได้เพิ่มสิ่งที่ยังขาด เช่น ทะเล สัตว์สี่ขา และขนมอบ แล้วให้ agent ชุดใหม่ที่ไม่เคยเห็นรอบแรก ลองเจ็ดคำสั่งที่ยังไม่ดีอีกครั้ง</p>
+<table>
+<tr><th>เจ็ดคำสั่งที่ยังไม่ดี</th><th>ดี</th><th>พอใช้</th><th>อ่อน</th></tr>
+<tr><td>รอบแรก</td><td>0</td><td>5</td><td>2</td></tr>
+<tr><td>รอบสอง</td><td>4</td><td>3</td><td>0</td></tr>
+</table>
+<p>ที่แย่ที่สุดคือประภาคารตอนกลางคืน คลื่นดูเหมือนไส้กรอกขาวไถลไปบนพื้นสีน้ำเงินเรียบๆ พอรอบสองก็ดูเป็นทะเลแล้ว</p>
+<p>แต่ละฉากใช้เวลา 3 ถึง 21 นาที</p>
+<p><a href="https://github.com/fournarin/claymation/blob/main/evals/README.md">รอบแรก พร้อมภาพ</a> | <a href="https://github.com/fournarin/claymation/blob/main/evals/round2/blind/README.md">รอบสอง</a></p>
+<h2>ผลงานที่คนอื่นทำ</h2>
+<ul>
+<li><a href="https://x.com/raulonastool/status/2137916178286752202">Clay Loot</a><br>ของทั้ง 101 อย่างที่นักผจญภัยใน Loot พกได้ โดย raulonastool</li>
+<li><a href="https://jjavedapr216.github.io/kite-fighting/">Kite Fighting</a><br>เกมว่าวสู้กัน โดย Javed</li>
+<li><a href="https://x.com/dextune/status/2132249216969748982">A day in clay Krabi</a><br>หนึ่งวันในกระบี่ฉบับดินน้ำมัน โดย DEXTUNE</li>
+<li><a href="https://mattcruikshank.github.io/pelican-bicycle/">A pelican riding a bicycle</a><br>นกกระทุงขี่จักรยาน โดย Matt Cruikshank</li>
+<li><a href="https://slop-drift.vercel.app">Doughnut Meadows</a><br>เกมแข่งรถ โดย Harshit Bisht</li>
+<li><a href="https://github.com/kinchahoy/speaker-for-the-creds">A castle behind the moon</a><br>ปราสาทหลังดวงจันทร์ โดย Varun Rao</li>
+<li><a href="https://github.com/ammelto/clayhack">ClayHack</a><br>โดย Alex Melton</li>
+<li><a href="https://jhic.github.io/">Just out for a jog</a><br>คนวิ่งออกกำลังในสุสานแดดจ้า กับซอมบี้สองตัว โดย jhic</li>
+<li><a href="https://fournarin.github.io/claymation/made/">ดูทั้งหมด</a></li>
+</ul>
+<h2>เวอร์ชันที่ออกมา</h2>
+<p>จาก 1.0 เมื่อ 13 ธันวาคม 2026 ถึง 1.9 เมื่อ 1 มกราคม 2027 <a href="https://github.com/fournarin/claymation/releases">ดูว่าแต่ละเวอร์ชันเปลี่ยนอะไร</a></p>
+<h2>สื่อที่พูดถึง</h2>
+<p><a href="/th/press/">อันดับ บทความ และรายชื่อแนะนำ</a></p>
 </body>
 </html>

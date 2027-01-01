@@ -11,19 +11,39 @@
 </head>
 <body>
 <a class="lang" lang="en" hreflang="en" href="/projects/llm-knobs/">English</a>
-<nav><a href="/th/">นรินธร</a> / <a href="/th/projects/">โปรเจกต์</a> / LLM Knobs</nav>
+<nav><a href="/th/">นรินธร</a> / LLM Knobs</nav>
 <h1>LLM Knobs</h1>
 <p>บทเรียนสั้นๆ สิบแปดบท แต่ละบทเริ่มจากคำถามหนึ่งข้อ แล้วให้ลองปรับตัวเลขเอง เปิดในเบราว์เซอร์ได้เลย บนมือถือก็ได้ มีภาษาอังกฤษ ไทย และจีน</p>
+<p><a href="https://fournarin.github.io/llm-knobs/">เปิด LLM Knobs</a> | <a href="https://github.com/fournarin/llm-knobs">ซอร์สโค้ด</a></p>
+<h2>โมเดลเขียนทีละคำอย่างไร</h2>
 <ul>
-<li><a href="https://fournarin.github.io/llm-knobs/">เปิด LLM Knobs</a></li>
-<li><a href="https://github.com/fournarin/llm-knobs">ซอร์สโค้ด</a></li>
+<li><a href="https://fournarin.github.io/llm-knobs/lessons/11-tokens/index.html">Token</a><br>ทำไมประโยคเดียวกันภาษาไทยถึงแพงกว่าภาษาอังกฤษได้หลายเท่า</li>
+<li><a href="https://fournarin.github.io/llm-knobs/lessons/12-attention/index.html">Attention</a><br>โมเดลรู้ได้ยังไงว่า “it” คือแมวในประโยคหนึ่ง แต่เป็นถนนในอีกประโยค</li>
+<li><a href="https://fournarin.github.io/llm-knobs/lessons/06-rope/index.html">ตำแหน่งของคำ (RoPE)</a><br>โมเดลรู้ได้ยังไงว่าคำไหนมาก่อน และทำไมพรอมต์ยาวเกินไปแล้วมันหลง</li>
+<li><a href="https://fournarin.github.io/llm-knobs/lessons/01-sampling/index.html">การสุ่มคำถัดไป</a><br>ทำไม top-p = 0.9 เท่ากัน แต่พรอมต์หนึ่งเหลือ 3 token อีกพรอมต์เหลือ 8</li>
 </ul>
-<h2>บทเรียน</h2>
-<dl>
-<dt><a href="/th/projects/llm-knobs/one-word/">โมเดลเขียนทีละคำอย่างไร</a></dt><dd>Token, attention, ตำแหน่งของคำ และการสุ่ม</dd>
-<dt><a href="/th/projects/llm-knobs/memory-and-speed/">หน่วยความจำและความเร็ว</a></dt><dd>ทำไมแชตยาวถึงแพง และอะไรช่วยได้</dd>
-<dt><a href="/th/projects/llm-knobs/building/">สร้างของด้วยโมเดล</a></dt><dd>แคช JSON การค้นหา และ agent</dd>
-<dt><a href="/th/projects/llm-knobs/improving/">ปรับให้ดีขึ้นและวัดผล</a></dt><dd>LoRA คิดให้นานขึ้น และ evals</dd>
-</dl>
+<h2>หน่วยความจำและความเร็ว</h2>
+<ul>
+<li><a href="https://fournarin.github.io/llm-knobs/lessons/02-kv-cache/index.html">KV cache</a><br>ทำไมแชตยาว ๆ แค่แชตเดียวถึงกิน memory ของ GPU มากกว่าตัวโมเดล</li>
+<li><a href="https://fournarin.github.io/llm-knobs/lessons/04-quantization/index.html">Quantization</a><br>ลดจาก 16 bit เหลือ 4 bit ต่อ weight แล้วเสียอะไรไปบ้าง</li>
+<li><a href="https://fournarin.github.io/llm-knobs/lessons/05-mixture-of-experts/index.html">Mixture of experts</a><br>ทำไมโมเดล 47B ถึงใช้แรงแค่ราว 13B ต่อหนึ่ง token</li>
+<li><a href="https://fournarin.github.io/llm-knobs/lessons/03-speculative-decoding/index.html">Speculative decoding</a><br>โมเดลเล็กช่วยให้โมเดลใหญ่เร็วขึ้นได้ยังไง โดยที่คำตอบไม่เพี้ยนไปจากเดิม</li>
+<li><a href="https://fournarin.github.io/llm-knobs/lessons/13-serving/index.html">Serving</a><br>ทำไมแอปแชตถึงช้าตอนคนเยอะ แล้ว GPU ตัวเดียวช่วยอะไรได้บ้าง</li>
+<li><a href="https://fournarin.github.io/llm-knobs/lessons/18-sizing/index.html">ใส่ใน GPU ได้ไหม</a><br>การ์ดที่มีอยู่รันโมเดลไหนได้บ้าง</li>
+</ul>
+<h2>สร้างของด้วยโมเดล</h2>
+<ul>
+<li><a href="https://fournarin.github.io/llm-knobs/lessons/07-prompt-caching/index.html">Prompt caching</a><br>ทำไมบรรทัดเดียวที่ต้นพรอมต์ถึงทำให้ใช้แคชแล้วแพงกว่าไม่ใช้</li>
+<li><a href="https://fournarin.github.io/llm-knobs/lessons/16-structured-output/index.html">Structured output</a><br>ทำยังไงให้โมเดลตอบเป็น JSON ที่ถูกเป๊ะทุกครั้ง</li>
+<li><a href="https://fournarin.github.io/llm-knobs/lessons/14-vector-search/index.html">ค้นหาเวกเตอร์</a><br>ทำไมค้นแค่ 1% ของเอกสารแล้วยังเจออันที่ใช่</li>
+<li><a href="https://fournarin.github.io/llm-knobs/lessons/08-retrieval/index.html">ค้นเอกสารให้ RAG</a><br>ทำไมการค้นแบบหนึ่งหาเรื่องคืนเงินไม่เจอ ส่วนอีกแบบสับสนรหัส error สองตัว</li>
+<li><a href="https://fournarin.github.io/llm-knobs/lessons/09-agents/index.html">Agent</a><br>ทำไม agent ที่ทำถูก 95% ในแต่ละขั้นถึงทำงานจบแค่หนึ่งในสาม</li>
+</ul>
+<h2>ปรับให้ดีขึ้นและวัดผล</h2>
+<ul>
+<li><a href="https://fournarin.github.io/llm-knobs/lessons/15-lora/index.html">LoRA</a><br>ไฟล์ 10 MB เปลี่ยนวิธีเขียนของโมเดล 14 GB ได้ยังไง</li>
+<li><a href="https://fournarin.github.io/llm-knobs/lessons/17-thinking/index.html">คิดให้นานขึ้น</a><br>ทำไมโมเดลเก่งขึ้นเมื่อตอบคำถามเดิมสิบรอบ</li>
+<li><a href="https://fournarin.github.io/llm-knobs/lessons/10-evals/index.html">Evals</a><br>พรอมต์ใหม่ได้คะแนนสูงกว่า 5 แต้มจาก 100 เทสต์ บ่อยแค่ไหนที่เป็นแค่โชค</li>
+</ul>
 </body>
 </html>

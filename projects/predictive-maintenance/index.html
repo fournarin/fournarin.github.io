@@ -11,17 +11,26 @@
 </head>
 <body>
 <a class="lang" lang="th" hreflang="th" href="/th/projects/predictive-maintenance/">ไทย</a>
-<nav><a href="/">Narinthon</a> / <a href="/projects/">Projects</a> / Predictive maintenance</nav>
+<nav><a href="/">Narinthon</a> / Predictive maintenance</nav>
 <h1>Predictive maintenance</h1>
 <p>My individual study at Chulalongkorn, for a vehicle assembly plant. It forecasts when a machine will cross its alarm line, writes the work order, and proposes who should take it.</p>
 <p>It has not run on plant data. Every figure comes from generated signals.</p>
 <ul>
 <li><a href="https://github.com/fournarin/predictive-maintenance-dispatch">Source</a></li>
 </ul>
-<h2>More</h2>
-<dl>
-<dt><a href="/projects/predictive-maintenance/work-orders/">The work order</a></dt><dd>Every step cites the manual, and an engineer approved it.</dd>
-<dt><a href="/projects/predictive-maintenance/results/">Predictive maintenance results</a></dt><dd>The forecast worked. The planner mostly did not matter.</dd>
-</dl>
+<h2>The work order</h2>
+<p>A repair step that sounds right but is wrong is worse than none. So no AI writes instructions while a technician waits.</p>
+<p>The steps come from the machine's manual. Each one shows the page it came from, and an engineer approves the whole set first. A fault with no approved steps gets "not found", and an offer to call the engineer.</p>
+<h2>Results</h2>
+<h3>The forecast</h3>
+<table>
+<tr><th>Average error</th><th>Mine</th><th>Simple baseline</th></tr>
+<tr><td>Up to 1 hour ahead</td><td>5.4 min</td><td>13.5 min</td></tr>
+<tr><td>1 to 3 hours ahead</td><td>13.9 min</td><td>28.6 min</td></tr>
+</table>
+<h3>The planner</h3>
+<p>Over 7,800 simulated shifts, with three technicians, every way of handing out the work landed within about 3% of a planner that knows the future. The planner only clearly helped when one technician was on shift.</p>
+<h3>Drafting steps from real manuals</h3>
+<p>30 of 54 test questions were drafted correctly, and two drafts were unsafe. That is why a person has to approve them.</p>
 </body>
 </html>

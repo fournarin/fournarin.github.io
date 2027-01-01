@@ -11,27 +11,55 @@
 </head>
 <body>
 <a class="lang" lang="th" hreflang="th" href="/th/projects/claymation/">ไทย</a>
-<nav><a href="/">Narinthon</a> / <a href="/projects/">Projects</a> / Claymation</nav>
+<nav><a href="/">Narinthon</a> / Claymation</nav>
 <h1>Claymation</h1>
 <p>A stop-motion clay kit for three.js. Draw a creature in the browser and it gets up as clay. Or describe a scene to a coding agent, and it builds the film.</p>
 <p>It was number one on Hacker News on 28 December 2026. It has 2,200+ stars, and more than 50 people have helped build it.</p>
+<p><a href="https://fournarin.github.io/claymation/">Draw something</a> | <a href="https://fournarin.github.io/claymation/showcase/">Watch the films</a> | <a href="https://fournarin.github.io/claymation/games/pad-hop/">Play Pad Hop</a> | <a href="https://fournarin.github.io/claymation/playground/">Open the playground</a> | <a href="https://github.com/fournarin/claymation">Source</a> | <a href="https://www.npmjs.com/package/claymation">npm</a></p>
+<h2>How it works</h2>
+<p>There are no downloaded models and no video AI. A scene is a JavaScript file, so you can change one thing and the rest stays as it was.</p>
+<h3>Looking like clay</h3>
+<p>It starts with smooth shapes. Then they are pressed: lumps, thumb dents, and joins that melt together.</p>
+<p>The surface is waxy, with finger marks. A warm lamp and a paper backdrop make it look like a tabletop set, and a macro lens makes it look a hand's width tall.</p>
+<h3>Moving like clay</h3>
+<p>A pose changes twelve times a second, with nothing in between.</p>
+<p>With each pose the surface shifts a little, as if somebody had touched it. In a loop, the first and last poses are the same, so it never jumps.</p>
+<h3>Drawings on paper</h3>
+<p>Take a photo of a drawing and it keeps its own colours and lines. A few hundred lines of JavaScript find the paper, the ink and the eyes. No AI looks at it, and the photo never leaves the browser.</p>
+<p>Of the last 100 drawings we tried, which it had never seen, about 80 came out well. Very pale crayon, grey filling and many small things on one page still go wrong.</p>
 <ul>
-<li><a href="https://fournarin.github.io/claymation/">Draw something</a></li>
-<li><a href="https://fournarin.github.io/claymation/showcase/">Watch the films</a></li>
-<li><a href="https://fournarin.github.io/claymation/games/pad-hop/">Play Pad Hop</a></li>
-<li><a href="https://fournarin.github.io/claymation/playground/">Open the playground</a></li>
-<li><a href="https://github.com/fournarin/claymation">Source</a></li>
-<li><a href="https://www.npmjs.com/package/claymation">npm</a></li>
+<li><a href="https://github.com/fournarin/claymation/blob/main/site/draw/cutout.js">The code that reads the photo</a></li>
 </ul>
-<h2>More</h2>
-<dl>
-<dt><a href="/projects/claymation/how-it-works/">How Claymation works</a></dt><dd>Every shape is made in code.</dd>
-<dt><a href="/projects/claymation/test-runs/">Test runs</a></dt><dd>Ten prompts, graded, with the misses.</dd>
-<dt><a href="/projects/claymation/made-by-others/">Made by others</a></dt><dd>Films, games and a pelican on a bicycle.</dd>
-<dt><a href="/projects/claymation/releases/">Releases</a></dt><dd>From 1.0 to 1.9 in three weeks.</dd>
-</dl>
-<dl>
-<dt><a href="/press/">In the press</a></dt><dd>Rankings, articles and lists.</dd>
-</dl>
+<h3>With a coding agent</h3>
+<p>The kit comes with a skill that teaches an agent to use it. The agent sculpts the scene, lights it, animates it, looks at stills of its own work, fixes what is off, and renders the video.</p>
+<pre>npx skills add fournarin/claymation</pre>
+<p>Then ask for something, such as "a clay cat asleep on a windowsill while rain runs down the glass, as a 6 second loop".</p>
+<h2>Test runs</h2>
+<p>I gave the kit ten prompts, the way a new user would, and graded what came out.</p>
+<p>After round one I added what was missing, such as a sea, four-legged animals and baked food. Then fresh agents tried the seven weaker prompts again, without seeing the first round.</p>
+<table>
+<tr><th>Seven weaker prompts</th><th>Good</th><th>OK</th><th>Weak</th></tr>
+<tr><td>Round one</td><td>0</td><td>5</td><td>2</td></tr>
+<tr><td>Round two</td><td>4</td><td>3</td><td>0</td></tr>
+</table>
+<p>The worst one was a lighthouse at night. Its waves looked like white sausages sliding over a flat blue floor. In round two they read as a sea.</p>
+<p>A scene took between 3 and 21 minutes.</p>
+<p><a href="https://github.com/fournarin/claymation/blob/main/evals/README.md">Round one, with pictures</a> | <a href="https://github.com/fournarin/claymation/blob/main/evals/round2/blind/README.md">Round two</a></p>
+<h2>Made by others</h2>
+<ul>
+<li><a href="https://x.com/raulonastool/status/2137916178286752202">Clay Loot</a><br>All 101 things an adventurer can carry in Loot, by raulonastool.</li>
+<li><a href="https://jjavedapr216.github.io/kite-fighting/">Kite Fighting</a><br>By Javed.</li>
+<li><a href="https://x.com/dextune/status/2132249216969748982">A day in clay Krabi</a><br>By DEXTUNE.</li>
+<li><a href="https://mattcruikshank.github.io/pelican-bicycle/">A pelican riding a bicycle</a><br>By Matt Cruikshank.</li>
+<li><a href="https://slop-drift.vercel.app">Doughnut Meadows</a><br>A racing game, by Harshit Bisht.</li>
+<li><a href="https://github.com/kinchahoy/speaker-for-the-creds">A castle behind the moon</a><br>By Varun Rao.</li>
+<li><a href="https://github.com/ammelto/clayhack">ClayHack</a><br>By Alex Melton.</li>
+<li><a href="https://jhic.github.io/">Just out for a jog</a><br>A runner, a sunny cemetery and two zombies, by jhic.</li>
+<li><a href="https://fournarin.github.io/claymation/made/">See them all</a></li>
+</ul>
+<h2>Releases</h2>
+<p>From 1.0 on 13 December 2026 to 1.9 on 1 January 2027. <a href="https://github.com/fournarin/claymation/releases">What changed in each one</a></p>
+<h2>In the press</h2>
+<p><a href="/press/">Rankings, articles and lists</a></p>
 </body>
 </html>

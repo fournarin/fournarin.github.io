@@ -11,19 +11,23 @@
 </head>
 <body>
 <a class="lang" lang="th" hreflang="th" href="/th/projects/bangkok-99-cameras/">ไทย</a>
-<nav><a href="/">Narinthon</a> / <a href="/projects/">Projects</a> / Bangkok, 99 cameras</nav>
+<nav><a href="/">Narinthon</a> / Bangkok, 99 cameras</nav>
 <h1>Bangkok, 99 cameras</h1>
 <p>Press play and a day passes over the city. 99 places change shade by the hour as they get busier or quieter than usual. Pick one to see its whole week, or draw your route.</p>
 <p>The counts come from a course project by six people, which I led. I did the scraping and the integration. The map is my own version.</p>
+<p><a href="https://bangkok-99-cameras.pages.dev/?lang=en">Live map</a> | <a href="https://github.com/fournarin/bkk-cctv-dsde">Source</a> | <a href="https://github.com/E3-Embed/bkk-cctv-dsde">The course project</a></p>
+<h2>What the week showed</h2>
+<p>67 of the 99 places are busy at 17:40, against 51 at 07:40.</p>
+<p>Most places keep their habit. At 55 of them, the same rush was the heavier one on all four weekdays we checked. Chance alone would give about 12.</p>
+<p>Two sides of one road can disagree. In front of Big C Lat Phrao, one side is relatively busier at 06:00 and the other at 20:00, on every day with data.</p>
+<h2>How the counting works</h2>
+<p>The pictures come from 100 city cameras, 25 to 31 August 2026. A YOLO model, tuned on pictures we labelled by hand, counts the vehicles inside a road area drawn for each camera. One camera had no usable counts and was left out.</p>
+<p>Each place is compared only with itself, because cameras see different amounts of road. Busy means at least 10% above that place's own weekday average.</p>
+<h3>What it cannot tell you</h3>
 <ul>
-<li><a href="https://bangkok-99-cameras.pages.dev/?lang=en">Live map</a></li>
-<li><a href="https://github.com/fournarin/bkk-cctv-dsde">Source</a></li>
-<li><a href="https://github.com/E3-Embed/bkk-cctv-dsde">The course project</a></li>
+<li>Speed, or how many vehicles pass. These are still pictures.</li>
+<li>An exact count. On 98 test pictures it is off by 2.5 vehicles on average, and it misses about half of the motorcycles.</li>
+<li>Any other week.</li>
 </ul>
-<h2>More</h2>
-<dl>
-<dt><a href="/projects/bangkok-99-cameras/what-the-week-showed/">What the week showed</a></dt><dd>The evening rush reaches more places than the morning.</dd>
-<dt><a href="/projects/bangkok-99-cameras/how-the-counting-works/">How the counting works</a></dt><dd>61,319 pictures, and a model that counts vehicles.</dd>
-</dl>
 </body>
 </html>
