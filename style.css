@@ -19,9 +19,34 @@ th, td { border: 1px solid #000; padding: 5px 10px; text-align: left; vertical-a
 .big { font-size: 32px; line-height: 1.2; font-weight: bold; margin-bottom: 8px; }
 .wide { width: 100%; }
 .n { text-align: right; }
-ol { margin: 0 0 14px; padding-left: 44px; }
-.two { columns: 2; column-gap: 24px; }
-.two li { break-inside: avoid; }
-@media (max-width: 480px) { .two { columns: 1; } }
+ol { margin: 0 0 14px; padding-left: 38px; }
+.press { max-width: 900px; }
+.split { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 36px; align-items: start; }
+.side { position: sticky; top: 16px; margin: 0; border-right: 1px solid #000; padding-right: 16px; }
+.side ul { list-style: none; margin: 0; padding: 0; }
+.side [aria-current] { font-weight: bold; text-decoration: none; }
+.split h2:first-child { margin-top: 0; }
+.more { display: none; }
+.filtering .more { display: list-item; }
+.filtering .see, .split [hidden] { display: none; }
+small { font-size: 15px; }
+form { border: 1px solid #000; padding: 10px; margin: 0 0 20px; }
+label { margin-right: 10px; white-space: nowrap; }
+input, select, button { font: inherit; font-size: 16px; color: #000; background: #fff; border: 1px solid #000; border-radius: 0; padding: 3px 6px; }
+input { width: 150px; }
+.films { padding: 0; list-style: none; }
+.films li { display: flex; gap: 14px; margin-bottom: 16px; }
+.films .more { display: none; }
+.filtering .films .more { display: flex; }
+.pic { flex: none; line-height: 0; border: 1px solid #000; width: 160px; height: 90px; }
+.pic img { filter: grayscale(1); object-fit: cover; }
+@media (max-width: 700px) {
+  .split { display: block; }
+  .side { position: static; border: 0; border-bottom: 1px solid #000; padding: 0 0 12px; margin-bottom: 20px; }
+  .side li { display: inline-block; margin: 0 14px 4px 0; }
+  label { display: block; margin: 0 0 8px; }
+  .pic { width: 112px; height: 63px; }
+  .pic img { width: 112px; height: 63px; }
+}
 pre { border: 1px solid #000; padding: 10px; margin: 0 0 14px; overflow-x: auto; font: 15px "Courier New", Courier, monospace; }
 blockquote { border-left: 1px solid #000; margin: 0 0 14px; padding-left: 16px; }
