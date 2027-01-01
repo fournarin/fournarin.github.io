@@ -1,7 +1,10 @@
-body { margin: 32px auto 64px; max-width: 640px; padding: 0 16px; background: #fff; color: #000; color-scheme: light; font: 18px/1.5 "Times New Roman", Times, serif; overflow-wrap: break-word; }
+body { margin: 32px auto 64px; max-width: 640px; padding: 0 16px; background: #fff; color: #000; color-scheme: light; font: 18px/1.5 "Times New Roman", Times, "Noto Serif Thai", Thonburi, "Leelawadee UI", Tahoma, serif; overflow-wrap: break-word; }
 h1 { font-size: 32px; line-height: 1.15; margin: 0 0 16px; }
 h2 { font-size: 21px; margin: 28px 0 8px; }
 nav { margin-bottom: 28px; }
+.lang { float: right; margin: 0 0 8px 16px; }
+html[lang=th] body { line-height: 1.7; }
+html[lang=th] h1 { line-height: 1.4; }
 p { margin: 0 0 14px; }
 a { color: #000; }
 a:hover { background: #000; color: #fff; }
