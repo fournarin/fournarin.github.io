@@ -7,12 +7,13 @@
 <meta name="description" content="Neo Chat, an assistant for factory engineers at CPF Group.">
 <link rel="alternate" hreflang="en" href="https://fournarin.github.io/work/">
 <link rel="alternate" hreflang="th" href="https://fournarin.github.io/th/work/">
-<link rel="stylesheet" href="/style.css?5161c406">
+<link rel="stylesheet" href="/style.css?af7da569">
 </head>
 <body>
 <a class="lang" lang="th" hreflang="th" href="/th/work/">ไทย</a>
 <nav><a href="/">Narinthon</a> / Work</nav>
 <h1>Neo Chat, CPF Group</h1>
+<div class="flow">
 <p>May to July 2026. I was the only engineer.</p>
 <p>Factory engineers have English manuals and scanned wiring drawings, and questions in Thai or English. Neo Chat answers with the page it used. When the documents do not have the answer, it says "not found".</p>
 <p>It is in production now. The code belongs to CPF, so there is no link to it here.</p>
@@ -27,5 +28,6 @@
 <p>Everything runs on one NVIDIA Jetson AGX Orin on the factory network. No document leaves it.</p>
 <p>Each question is searched twice: by meaning, with bge-m3, and by words, with PostgreSQL. The two lists are merged and a cross-encoder puts the best passages first.</p>
 <p>Before an answer is shown, a second model checks that the passage really says it. If it does not, the reader sees "not found".</p>
+</div>
 </body>
 </html>
